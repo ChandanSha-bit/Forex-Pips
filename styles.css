@@ -1,0 +1,448 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0F121A;
+  width: 320px;
+  height: 480px;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  background: #0F121A;
+  position: relative;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 1000;
+  transition: top 0.3s ease;
+  max-width: 280px;
+  text-align: center;
+}
+
+.toast.show {
+  top: 10px;
+}
+
+/* Green toast for Buy mode */
+body:not(.sell-mode) .toast {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+}
+
+/* Red toast for Sell mode */
+body.sell-mode .toast {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #1A1E2A 0%, #1F2937 100%);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  font-size: 20px;
+  filter: drop-shadow(0 2px 4px rgba(76, 175, 80, 0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo svg {
+  display: block;
+}
+
+.header-text h1 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1px;
+  letter-spacing: -0.3px;
+}
+
+.header-text p {
+  font-size: 10px;
+  font-weight: 500;
+  color: #B0B0D0;
+  opacity: 0.8;
+}
+
+.menu {
+  font-size: 18px;
+  color: #FFFFFF;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.menu:hover {
+  opacity: 1;
+}
+
+/* Content */
+.content {
+  padding: 14px;
+  margin-top: 8px;
+}
+
+/* First Div: Input Card */
+.input-card {
+  background: linear-gradient(135deg, #1A1E2A 0%, #1F2937 100%);
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Second Div: Button Container */
+.button-container {
+  margin: 10px 0;
+}
+
+/* Third Div: Results Card - Consolidated */
+.results-card {
+  background: linear-gradient(135deg, #1A1E2A 0%, #1F2937 100%);
+  border-radius: 10px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.results-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(42, 42, 60, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.2s;
+}
+
+.result-item:hover {
+  background: rgba(42, 42, 60, 0.8);
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #B0B0D0;
+}
+
+.result-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* Fourth Div: Upgrade Card */
+.upgrade-card {
+  background: linear-gradient(135deg, #1A1E2A 0%, #1F2937 100%);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.3s;
+  height: 38px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.upgrade-card:hover {
+  background: linear-gradient(135deg, #242836 0%, #2C3544 100%);
+  border-color: rgba(255, 215, 0, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+}
+
+/* Card (General) */
+.card {
+  background: #1A1E2A;
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Row */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.row:last-of-type {
+  border-bottom: none;
+}
+
+.row label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+/* Select */
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pair-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+select {
+  background: #2A2A3C;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 7px 28px 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='8' height='5' viewBox='0 0 8 5' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L4 4L7 1' stroke='%23FFFFFF' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  height: 32px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  flex: 1;
+}
+
+select:hover {
+  border-color: rgba(76, 175, 80, 0.5);
+}
+
+select:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+/* Trade Buttons */
+.trade-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.trade-buttons input[type="radio"] {
+  display: none;
+}
+
+.trade-buttons label {
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #2A2A3C;
+  color: #A0A0C0;
+  transition: all 0.3s;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.trade-buttons label:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.trade-buttons input[type="radio"]:checked + label.btn-buy {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: #FFFFFF;
+  border-color: #4CAF50;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.trade-buttons input[type="radio"]:checked + label.btn-sell {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  color: #FFFFFF;
+  border-color: #EF4444;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Input */
+input[type="number"] {
+  background: #2A2A3C;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  width: 130px;
+  height: 32px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type="number"]:hover {
+  border-color: rgba(76, 175, 80, 0.5);
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+input[type="number"]::placeholder {
+  color: #A0A0C0;
+  font-weight: 400;
+}
+
+/* Red borders when Sell mode is active */
+body.sell-mode input[type="number"]:hover {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+body.sell-mode input[type="number"]:focus {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+/* Remove spinner */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Calculate Button */
+.btn-calculate {
+  width: 100%;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 0;
+  transition: all 0.3s;
+  height: 36px;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.btn-calculate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+}
+
+.btn-calculate:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* Dynamic color when Sell is active */
+body.sell-mode .btn-calculate {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+body.sell-mode .btn-calculate:hover {
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+body.sell-mode .btn-calculate:active {
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+/* Results */
+#dollarRisk {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#riskLevel {
+  color: #4CAF50;
+  font-weight: 700;
+}
+
+#riskLevel.high {
+  color: #EF4444;
+}
+
+/* Upgrade */
+.crown {
+  font-size: 18px;
+  filter: drop-shadow(0 2px 4px rgba(255, 215, 0, 0.5));
+}
+
+.arrow {
+  font-size: 16px;
+  color: #B0B0D0;
+}
